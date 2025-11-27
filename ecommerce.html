@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaptopHub - Premium Laptop Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            font-size: 16px;
+            background-color: var(--light);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .header-actions button:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .cart-btn {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            border-top: 1px solid var(--border);
+            padding: 10px 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            white-space: nowrap;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            padding: 8px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        /* Products Grid */
+        .products-section {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 180px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .wishlist-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .remove-item {
+            color: var(--gray);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Advanced Auth Styles */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .user-type-toggle {
+            display: flex;
+            background-color: var(--light);
+            border-radius: 4px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .user-type-btn.active {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .seller-fields {
+            display: none;
+        }
+
+        .seller-fields.active {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--gray);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .password-strength {
+            height: 5px;
+            background-color: var(--border);
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .password-strength.weak .password-strength-bar {
+            width: 33%;
+            background-color: var(--danger);
+        }
+
+        .password-strength.medium .password-strength-bar {
+            width: 66%;
+            background-color: var(--warning);
+        }
+
+        .password-strength.strong .password-strength-bar {
+            width: 100%;
+            background-color: var(--success);
+        }
+
+        /* Checkout Modal */
+        .checkout-steps {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .checkout-step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .checkout-step.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .checkout-form {
+            display: none;
+        }
+
+        .checkout-form.active {
+            display: block;
+        }
+
+        .order-summary {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 18px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .payment-option.active {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .place-order-btn:hover {
+            background-color: #0284c7;
+        }
+
+        /* Seller Add Product Form */
+        .image-upload-container {
+            margin-bottom: 15px;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .image-preview-placeholder {
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .image-preview-placeholder i {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .upload-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            background-color: #eaeaea;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background-color: var(--danger);
+        }
+
+        .toast.warning {
+            background-color: var(--warning);
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--gray);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 15px 0 0;
+            }
+            
+            .cart-sidebar {
+                max-width: 100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-actions button span {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-content {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-laptop"></i>
+                    <span>LaptopHub</span>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for laptops, brands, specs..." id="search-input">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="header-actions">
+                    <button id="login-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </button>
+                    <button id="seller-panel-btn">
+                        <i class="fas fa-store"></i>
+                        <span>Seller Panel</span>
+                    </button>
+                    <button class="cart-btn" id="cart-toggle">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-category="all">All Laptops</a></li>
+                <li><a href="#" class="nav-link" data-category="gaming">Gaming</a></li>
+                <li><a href="#" class="nav-link" data-category="business">Business</a></li>
+                <li><a href="#" class="nav-link" data-category="ultrabook">Ultrabooks</a></li>
+                <li><a href="#" class="nav-link" data-category="budget">Budget</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h2 class="sidebar-title">Filter by Brand</h2>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="brand-filter active" data-brand="all">All Brands</a></li>
+                    <li><a href="#" class="brand-filter" data-brand="apple">Apple</a></li>
+                    <li><a href="#" class="brand-filter" data-brand="dell">Dell</a></li>
+                    <li><a href="#" class="brand-filter" data-brand="hp">HP</a></li>
+                    <li><a href="#" class="brand-filter" data-brand="lenovo">Lenovo</a></li>
+                    <li><a href="#" class="brand-filter" data-brand="asus">ASUS</a></li>
+                </ul>
+                
+                <h2 class="sidebar-title" style="margin-top: 20px;">Filter by Price</h2>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="price-filter active" data-price="all">All Prices</a></li>
+                    <li><a href="#" class="price-filter" data-price="0-500">Under ₱5000</a></li>
+                    <li><a href="#" class="price-filter" data-price="500-1000">₱5000 - ₱10000</a></li>
+                    <li><a href="#" class="price-filter" data-price="1000-1500">₱10000 - ₱15000</a></li>
+                    <li><a href="#" class="price-filter" data-price="1500+">Over ₱15000</a></li>
+                </ul>
+            </aside>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <h2 class="section-title" id="products-title">Premium Laptops</h2>
+                
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded here via JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">Your Cart</h2>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded here via JavaScript -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₱0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="auth-modal-title">Login to LaptopHub</h2>
+                <button class="close-modal" id="close-auth-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="login-tab">Login</button>
+                    <button class="auth-tab" id="register-tab">Register</button>
+                </div>
+                
+                <div class="user-type-toggle">
+                    <button class="user-type-btn active" id="user-btn">User</button>
+                    <button class="user-type-btn" id="seller-btn">Seller</button>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Login</button>
+                    
+                    <div class="auth-footer">
+                        <a href="#" id="forgot-password">Forgot password?</a>
+                    </div>
+                </form>
+                
+                <form id="register-form" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-first-name">First Name</label>
+                            <input type="text" id="register-first-name" class="form-control" placeholder="First name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-last-name">Last Name</label>
+                            <input type="text" id="register-last-name" class="form-control" placeholder="Last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Create a password" required>
+                        <div class="password-strength" id="password-strength">
+                            <div class="password-strength-bar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <div class="seller-fields" id="seller-fields">
+                        <div class="form-group">
+                            <label for="store-name">Store Name</label>
+                            <input type="text" id="store-name" class="form-control" placeholder="Enter your store name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="store-description">Store Description</label>
+                            <textarea id="store-description" class="form-control" placeholder="Describe your store" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Create Account</button>
+                    
+                    <div class="auth-footer">
+                        By registering, you agree to our <a href="#">Terms of Service</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Checkout</h2>
+                <button class="close-modal" id="close-checkout-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="checkout-steps">
+                    <div class="checkout-step active">Shipping</div>
+                    <div class="checkout-step">Payment</div>
+                    <div class="checkout-step">Confirmation</div>
+                </div>
+                
+                <div class="checkout-form active" id="shipping-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" class="form-control" placeholder="Enter your address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" class="form-control" placeholder="Enter your city" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" class="form-control" placeholder="State" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip-code">ZIP Code</label>
+                            <input type="text" id="zip-code" class="form-control" placeholder="ZIP code" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <button class="submit-btn" id="continue-to-payment">Continue to Payment</button>
+                </div>
+                
+                <div class="checkout-form" id="payment-form">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="checkout-items">
+                            <!-- Order items will be loaded here via JavaScript -->
+                        </div>
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span id="checkout-total">₱0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-options">
+                        <div class="payment-option active">
+                            <input type="radio" name="payment" id="credit-card" checked>
+                            <label for="credit-card">Credit/Debit Card</label>
+                        </div>
+                        
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="paypal">
+                            <label for="paypal">PayPal</label>
+                        </div>
+                        
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="cash">
+                            <label for="cash">Cash on Delivery</label>
+                        </div>
+                    </div>
+                    
+                    <button class="place-order-btn" id="place-order">Place Order</button>
+                </div>
+                
+                <div class="checkout-form" id="confirmation">
+                    <div style="text-align: center; padding: 40px 0;">
+                        <i class="fas fa-check-circle" style="font-size: 60px; color: var(--success); margin-bottom: 20px;"></i>
+                        <h2>Order Placed Successfully!</h2>
+                        <p style="margin: 20px 0;">Thank you for your purchase. Your order will be delivered soon.</p>
+                        <button class="submit-btn" id="close-confirmation">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seller Add Product Modal -->
+    <div class="modal" id="add-product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Laptop</h2>
+                <button class="close-modal" id="close-add-product-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label for="product-name">Laptop Model</label>
+                        <input type="text" id="product-name" class="form-control" placeholder="Enter laptop model" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-brand">Brand</label>
+                        <select id="product-brand" class="form-control" required>
+                            <option value="">Select Brand</option>
+                            <option value="apple">Apple</option>
+                            <option value="dell">Dell</option>
+                            <option value="hp">HP</option>
+                            <option value="lenovo">Lenovo</option>
+                            <option value="asus">ASUS</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="business">Business</option>
+                            <option value="ultrabook">Ultrabook</option>
+                            <option value="budget">Budget</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-price">Price (₱)</label>
+                        <input type="number" id="product-price" class="form-control" placeholder="Enter price" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" class="form-control" placeholder="Enter laptop description" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="image-upload-container">
+                        <label>Laptop Image</label>
+                        <div class="image-preview" id="image-preview">
+                            <div class="image-preview-placeholder">
+                                <i class="fas fa-laptop"></i>
+                                <p>No image selected</p>
+                            </div>
+                        </div>
+                        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                        <button type="button" class="upload-btn" id="upload-trigger">
+                            <i class="fas fa-upload"></i> Choose Image
+                        </button>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Add Laptop</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Product added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LaptopHub</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>For Sellers</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Become a Seller</a></li>
+                        <li><a href="#">Seller Center</a></li>
+                        <li><a href="#">Seller Guidelines</a></li>
+                        <li><a href="#">Commission Rates</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 LaptopHub. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Application State
+        const state = {
+            currentUser: JSON.parse(localStorage.getItem('currentUser')) || null,
+            isSeller: false,
+            currentCategory: 'all',
+            currentBrand: 'all',
+            currentPrice: 'all',
+            cart: JSON.parse(localStorage.getItem('cart')) || [],
+            products: JSON.parse(localStorage.getItem('products')) || [
+                {
+                    id: 1,
+                    name: "Apple MacBook Pro 16\"",
+                    price: 2399.99,
+                    brand: "apple",
+                    category: "business",
+                    description: "Powerful M2 Pro chip, 16GB RAM, 1TB SSD, 16-core GPU. Perfect for professionals and creatives.",
+                    rating: 4.8,
+                    seller: "Apple Store",
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect width='200' height='150' fill='%23f1f5f9'/%3E%3Crect x='30' y='20' width='140' height='100' rx='5' fill='%23333'/%3E%3Crect x='35' y='25' width='130' height='90' fill='%23000'/%3E%3Crect x='80' y='120' width='40' height='5' rx='2' fill='%23333'/%3E%3C/svg%3E"
+                },
+                {
+                    id: 2,
+                    name: "Dell XPS 13",
+                    price: 999.99,
+                    brand: "dell",
+                    category: "ultrabook",
+                    description: "Sleek ultrabook with Intel i7, 16GB RAM, 512GB SSD, and 13.4\" FHD+ display.",
+                    rating: 4.6,
+                    seller: "Dell Official",
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect width='200' height='150' fill='%23f1f5f9'/%3E%3Crect x='25' y='15' width='150' height='110' rx='5' fill='%23006bb7'/%3E%3Crect x='30' y='20' width='140' height='100' fill='%23000'/%3E%3Crect x='75' y='125' width='50' height='5' rx='2' fill='%23006bb7'/%3E%3C/svg%3E"
+                },
+                {
+                    id: 3,
+                    name: "ASUS ROG Strix G15",
+                    price: 1499.99,
+                    brand: "asus",
+                    category: "gaming",
+                    description: "High-performance gaming laptop with AMD Ryzen 7, 16GB RAM, 1TB SSD, and RTX 3060 GPU.",
+                    rating: 4.7,
+                    seller: "ASUS Gaming",
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect width='200' height='150' fill='%23f1f5f9'/%3E%3Crect x='20' y='10' width='160' height='120' rx='5' fill='%23ff0000'/%3E%3Crect x='25' y='15' width='150' height='110' fill='%23000'/%3E%3Crect x='70' y='130' width='60' height='5' rx='2' fill='%23ff0000'/%3E%3C/svg%3E"
+                },
+                {
+                    id: 4,
+                    name: "Acer Aspire 5",
+                    price: 549.99,
+                    brand: "acer",
+                    category: "budget",
+                    description: "Affordable laptop with AMD Ryzen 5, 8GB RAM, 256GB SSD, and 15.6\" FHD display.",
+                    rating: 4.3,
+                    seller: "Acer Value",
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect width='200' height='150' fill='%23f1f5f9'/%3E%3Crect x='25' y='15' width='150' height='110' rx='5' fill='%2383b532'/%3E%3Crect x='30' y='20' width='140' height='100' fill='%23000'/%3E%3Crect x='75' y='125' width='50' height='5' rx='2' fill='%2383b532'/%3E%3C/svg%3E"
+                }
+            ],
+            orders: JSON.parse(localStorage.getItem('orders')) || [],
+            users: JSON.parse(localStorage.getItem('users')) || [
+                { 
+                    id: 1,
+                    firstName: 'John',
+                    lastName: 'Doe',
+                    email: 'user@example.com', 
+                    password: 'Password123!', 
+                    type: 'user' 
+                },
+                { 
+                    id: 2,
+                    firstName: 'Jane',
+                    lastName: 'Smith',
+                    email: 'seller@example.com', 
+                    password: 'Password123!', 
+                    type: 'seller', 
+                    storeName: 'Tech Store', 
+                    storeDescription: 'Premium laptops and accessories' 
+                }
+            ]
+        };
+
+        // DOM Elements
+        const productsGrid = document.getElementById('products-grid');
+        const productsTitle = document.getElementById('products-title');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const cartCount = document.querySelector('.cart-count');
+        const cartToggle = document.getElementById('cart-toggle');
+        const closeCart = document.getElementById('close-cart');
+        const authModal = document.getElementById('auth-modal');
+        const loginBtn = document.getElementById('login-btn');
+        const closeAuthModal = document.getElementById('close-auth-modal');
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const userBtn = document.getElementById('user-btn');
+        const sellerBtn = document.getElementById('seller-btn');
+        const sellerFields = document.getElementById('seller-fields');
+        const sellerPanelBtn = document.getElementById('seller-panel-btn');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeCheckoutModal = document.getElementById('close-checkout-modal');
+        const continueToPayment = document.getElementById('continue-to-payment');
+        const placeOrder = document.getElementById('place-order');
+        const closeConfirmation = document.getElementById('close-confirmation');
+        const shippingForm = document.getElementById('shipping-form');
+        const paymentForm = document.getElementById('payment-form');
+        const confirmation = document.getElementById('confirmation');
+        const checkoutItems = document.getElementById('checkout-items');
+        const checkoutTotal = document.getElementById('checkout-total');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const brandFilters = document.querySelectorAll('.brand-filter');
+        const priceFilters = document.querySelectorAll('.price-filter');
+        const addProductModal = document.getElementById('add-product-modal');
+        const addProductForm = document.getElementById('add-product-form');
+        const closeAddProductModal = document.getElementById('close-add-product-modal');
+        const imagePreview = document.getElementById('image-preview');
+        const imageUpload = document.getElementById('image-upload');
+        const uploadTrigger = document.getElementById('upload-trigger');
+        const passwordStrength = document.getElementById('password-strength');
+        const registerPassword = document.getElementById('register-password');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Initialize the app
+        function init() {
+            renderProducts();
+            updateCartUI();
+            updateLoginButton();
+            
+            // Event listeners
+            cartToggle.addEventListener('click', () => cartSidebar.classList.add('active'));
+            closeCart.addEventListener('click', () => cartSidebar.classList.remove('active'));
+            
+            loginBtn.addEventListener('click', () => authModal.classList.add('active'));
+            closeAuthModal.addEventListener('click', () => authModal.classList.remove('active'));
+            
+            loginTab.addEventListener('click', switchToLogin);
+            registerTab.addEventListener('click', switchToRegister);
+            
+            userBtn.addEventListener('click', () => {
+                userBtn.classList.add('active');
+                sellerBtn.classList.remove('active');
+                sellerFields.classList.remove('active');
+                state.isSeller = false;
+            });
+            
+            sellerBtn.addEventListener('click', () => {
+                sellerBtn.classList.add('active');
+                userBtn.classList.remove('active');
+                sellerFields.classList.add('active');
+                state.isSeller = true;
+            });
+            
+            sellerPanelBtn.addEventListener('click', () => {
+                if (!state.currentUser || state.currentUser.type !== 'seller') {
+                    showToast('Please login as a seller to access the seller panel.', true);
+                    authModal.classList.add('active');
+                    switchToLogin();
+                    return;
+                }
+                addProductModal.classList.add('active');
+            });
+            
+            checkoutBtn.addEventListener('click', openCheckout);
+            
+            closeCheckoutModal.addEventListener('click', () => {
+                checkoutModal.classList.remove('active');
+                resetCheckoutForms();
+            });
+            
+            continueToPayment.addEventListener('click', goToPayment);
+            
+            placeOrder.addEventListener('click', placeOrderHandler);
+            
+            closeConfirmation.addEventListener('click', () => {
+                checkoutModal.classList.remove('active');
+                resetCheckoutForms();
+            });
+            
+            // Form submissions
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            
+            // Password strength indicator
+            registerPassword.addEventListener('input', checkPasswordStrength);
+            
+            // Search functionality
+            searchBtn.addEventListener('click', handleSearch);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') handleSearch();
+            });
+            
+            // Category navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = e.target.dataset.category;
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    e.target.classList.add('active');
+                    state.currentCategory = category;
+                    renderProducts();
+                });
+            });
+            
+            // Brand filters
+            brandFilters.forEach(filter => {
+                filter.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const brand = e.target.dataset.brand;
+                    brandFilters.forEach(f => f.classList.remove('active'));
+                    e.target.classList.add('active');
+                    state.currentBrand = brand;
+                    renderProducts();
+                });
+            });
+            
+            // Price filters
+            priceFilters.forEach(filter => {
+                filter.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const price = e.target.dataset.price;
+                    priceFilters.forEach(f => f.classList.remove('active'));
+                    e.target.classList.add('active');
+                    state.currentPrice = price;
+                    renderProducts();
+                });
+            });
+            
+            // Add product form
+            addProductForm.addEventListener('submit', handleAddProduct);
+            closeAddProductModal.addEventListener('click', () => {
+                addProductModal.classList.remove('active');
+            });
+            
+            // Image upload
+            uploadTrigger.addEventListener('click', () => imageUpload.click());
+            imageUpload.addEventListener('change', handleImageUpload);
+            
+            // Close modals when clicking outside
+            document.addEventListener('click', (e) => {
+                if (e.target === authModal) authModal.classList.remove('active');
+                if (e.target === checkoutModal) {
+                    checkoutModal.classList.remove('active');
+                    resetCheckoutForms();
+                }
+                if (e.target === addProductModal) addProductModal.classList.remove('active');
+            });
+        }
+
+        // Render products to the grid
+        function renderProducts() {
+            productsGrid.innerHTML = '';
+            
+            let filteredProducts = state.products;
+            
+            // Filter by category
+            if (state.currentCategory !== 'all') {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.category === state.currentCategory
+                );
+            }
+            
+            // Filter by brand
+            if (state.currentBrand !== 'all') {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.brand === state.currentBrand
+                );
+            }
+            
+            // Filter by price
+            if (state.currentPrice !== 'all') {
+                filteredProducts = filteredProducts.filter(product => {
+                    if (state.currentPrice === '0-5000') return product.price < 5000;
+                    if (state.currentPrice === '5000-10000') return product.price >= 5000 && product.price < 10000;
+                    if (state.currentPrice === '10000-15000') return product.price >= 10000 && product.price < 15000;
+                    if (state.currentPrice === '15000+') return product.price >= 1500;
+                    return true;
+                });
+            }
+            
+            // Update title
+            if (state.currentCategory === 'all') {
+                productsTitle.textContent = 'Premium Laptops';
+            } else {
+                const categoryNames = {
+                    gaming: 'Gaming Laptops',
+                    business: 'Business Laptops',
+                    ultrabook: 'Ultrabooks',
+                    budget: 'Budget Laptops'
+                };
+                productsTitle.textContent = categoryNames[state.currentCategory];
+            }
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 48px; color: var(--gray); margin-bottom: 15px;"></i>
+                        <h3>No laptops found</h3>
+                        <p>Try changing your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">₱${product.price.toFixed(2)}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <span>${product.rating}</span>
+                            <span style="margin-left: auto; font-size: 12px;">by ${product.seller}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="${product.id}">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to Add to Cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.closest('.add-to-cart').dataset.id);
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = state.products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            const existingItem = state.cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                state.cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(state.cart));
+            updateCartUI();
+            
+            // Show feedback
+            showToast('Laptop added to cart!');
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            cartItems.innerHTML = '';
+            
+            if (state.cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; padding: 20px;">Your cart is empty</p>';
+                cartTotal.textContent = '₱0.00';
+                cartCount.textContent = '0';
+                return;
+            }
+            
+            let total = 0;
+            
+            state.cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">₱${item.price.toFixed(2)}</div>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `₱${total.toFixed(2)}`;
+            cartCount.textContent = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Add event listeners to cart item buttons
+            document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.closest('.quantity-btn').dataset.id);
+                    updateCartItemQuantity(productId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.closest('.quantity-btn').dataset.id);
+                    updateCartItemQuantity(productId, -1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.closest('.remove-item').dataset.id);
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Update cart item quantity
+        function updateCartItemQuantity(productId, change) {
+            const item = state.cart.find(item => item.id === productId);
+            
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                localStorage.setItem('cart', JSON.stringify(state.cart));
+                updateCartUI();
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(state.cart));
+            updateCartUI();
+        }
+
+        // Calculate cart total
+        function calculateCartTotal() {
+            return state.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+
+        // Switch to login form
+        function switchToLogin() {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            document.getElementById('auth-modal-title').textContent = 'Login to LaptopHub';
+        }
+
+        // Switch to register form
+        function switchToRegister() {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.style.display = 'block';
+            loginForm.style.display = 'none';
+            document.getElementById('auth-modal-title').textContent = 'Join LaptopHub';
+        }
+
+        // Check password strength
+        function checkPasswordStrength() {
+            const password = registerPassword.value;
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength += 1;
+            
+            // Contains lowercase
+            if (/[a-z]/.test(password)) strength += 1;
+            
+            // Contains uppercase
+            if (/[A-Z]/.test(password)) strength += 1;
+            
+            // Contains numbers
+            if (/[0-9]/.test(password)) strength += 1;
+            
+            // Contains special characters
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Update strength indicator
+            passwordStrength.className = 'password-strength';
+            if (password.length > 0) {
+                if (strength <= 2) {
+                    passwordStrength.classList.add('weak');
+                } else if (strength <= 4) {
+                    passwordStrength.classList.add('medium');
+                } else {
+                    passwordStrength.classList.add('strong');
+                }
+            }
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = state.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                state.currentUser = user;
+                state.isSeller = user.type === 'seller';
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateLoginButton();
+                authModal.classList.remove('active');
+                showToast(`Welcome back, ${user.firstName || user.name}!`);
+                
+                // Reset form
+                loginForm.reset();
+            } else {
+                showToast('Invalid email or password!', true);
+            }
+        }
+
+        // Handle registration
+        function handleRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('register-first-name').value;
+            const lastName = document.getElementById('register-last-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const storeName = document.getElementById('store-name').value;
+            const storeDescription = document.getElementById('store-description').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', true);
+                return;
+            }
+            
+            if (password.length < 8) {
+                showToast('Password must be at least 8 characters long!', true);
+                return;
+            }
+            
+            // Check if user already exists
+            if (state.users.find(u => u.email === email)) {
+                showToast('User with this email already exists!', true);
+                return;
+            }
+            
+            const userType = state.isSeller ? 'seller' : 'user';
+            const newUser = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                email,
+                password,
+                type: userType
+            };
+            
+            if (state.isSeller) {
+                newUser.storeName = storeName;
+                newUser.storeDescription = storeDescription;
+            }
+            
+            state.users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(state.users));
+            
+            state.currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            updateLoginButton();
+            authModal.classList.remove('active');
+            showToast(`Account created successfully! Welcome to LaptopHub, ${firstName}!`);
+            
+            // Reset form
+            registerForm.reset();
+            passwordStrength.className = 'password-strength';
+        }
+
+        // Update login button based on user state
+        function updateLoginButton() {
+            if (state.currentUser) {
+                const displayName = state.currentUser.firstName || state.currentUser.name;
+                loginBtn.innerHTML = `
+                    <i class="fas fa-user"></i>
+                    <span>${displayName}</span>
+                `;
+                sellerPanelBtn.style.display = state.currentUser.type === 'seller' ? 'flex' : 'none';
+            } else {
+                loginBtn.innerHTML = `
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                `;
+                sellerPanelBtn.style.display = 'none';
+            }
+        }
+
+        // Open checkout
+        function openCheckout() {
+            if (state.cart.length === 0) {
+                showToast('Your cart is empty!', true);
+                return;
+            }
+            
+            if (!state.currentUser) {
+                showToast('Please login to proceed to checkout.', true);
+                authModal.classList.add('active');
+                switchToLogin();
+                return;
+            }
+            
+            cartSidebar.classList.remove('active');
+            checkoutModal.classList.add('active');
+            renderCheckoutItems();
+        }
+
+        // Render checkout items
+        function renderCheckoutItems() {
+            checkoutItems.innerHTML = '';
+            
+            state.cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                
+                orderItem.innerHTML = `
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>₱${itemTotal.toFixed(2)}</span>
+                `;
+                
+                checkoutItems.appendChild(orderItem);
+            });
+            
+            checkoutTotal.textContent = `₱${calculateCartTotal().toFixed(2)}`;
+        }
+
+        // Go to payment step
+        function goToPayment() {
+            // Simple validation
+            const fullName = document.getElementById('full-name').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const stateInput = document.getElementById('state').value;
+            const zipCode = document.getElementById('zip-code').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!fullName || !address || !city || !stateInput || !zipCode || !phone) {
+                showToast('Please fill in all shipping information.', true);
+                return;
+            }
+            
+            shippingForm.classList.remove('active');
+            paymentForm.classList.add('active');
+            document.querySelectorAll('.checkout-step')[0].classList.remove('active');
+            document.querySelectorAll('.checkout-step')[1].classList.add('active');
+        }
+
+        // Place order
+        function placeOrderHandler() {
+            paymentForm.classList.remove('active');
+            confirmation.classList.add('active');
+            document.querySelectorAll('.checkout-step')[1].classList.remove('active');
+            document.querySelectorAll('.checkout-step')[2].classList.add('active');
+            
+            // Save order to localStorage
+            const order = {
+                id: Date.now(),
+                items: [...state.cart],
+                total: calculateCartTotal(),
+                date: new Date().toISOString(),
+                customer: state.currentUser.firstName + ' ' + state.currentUser.lastName,
+                shipping: {
+                    name: document.getElementById('full-name').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    zipCode: document.getElementById('zip-code').value,
+                    phone: document.getElementById('phone').value
+                }
+            };
+            state.orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(state.orders));
+            
+            // Clear cart
+            state.cart = [];
+            localStorage.setItem('cart', JSON.stringify(state.cart));
+            updateCartUI();
+        }
+
+        // Reset checkout forms
+        function resetCheckoutForms() {
+            shippingForm.classList.add('active');
+            paymentForm.classList.remove('active');
+            confirmation.classList.remove('active');
+            
+            document.querySelectorAll('.checkout-step').forEach((step, index) => {
+                if (index === 0) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+            
+            // Reset forms
+            document.getElementById('shipping-form').reset();
+        }
+
+        // Handle search
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (!query) {
+                renderProducts();
+                return;
+            }
+            
+            const filteredProducts = state.products.filter(product => 
+                product.name.toLowerCase().includes(query) ||
+                product.brand.toLowerCase().includes(query) ||
+                product.category.toLowerCase().includes(query) ||
+                product.description.toLowerCase().includes(query) ||
+                product.seller.toLowerCase().includes(query)
+            );
+            
+            // Temporarily update products grid
+            productsGrid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 48px; color: var(--gray); margin-bottom: 15px;"></i>
+                        <h3>No laptops found for "${query}"</h3>
+                        <p>Try different keywords or browse categories</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productsTitle.textContent = `Search Results for "${query}"`;
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">₱${product.price.toFixed(2)}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <span>${product.rating}</span>
+                            <span style="margin-left: auto; font-size: 12px;">by ${product.seller}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="${product.id}">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to Add to Cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.closest('.add-to-cart').dataset.id);
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Handle add product
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('product-name').value;
+            const brand = document.getElementById('product-brand').value;
+            const category = document.getElementById('product-category').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const description = document.getElementById('product-description').value;
+            const image = imagePreview.querySelector('img') ? imagePreview.querySelector('img').src : '';
+            
+            if (!image) {
+                showToast('Please upload an image for the laptop.', true);
+                return;
+            }
+            
+            const newProduct = {
+                id: Date.now(),
+                name,
+                brand,
+                category,
+                price,
+                description,
+                image,
+                rating: (4 + Math.random()).toFixed(1),
+                seller: state.currentUser.storeName || 'My Store'
+            };
+            
+            state.products.push(newProduct);
+            localStorage.setItem('products', JSON.stringify(state.products));
+            
+            addProductModal.classList.remove('active');
+            showToast('Laptop added successfully!');
+            
+            // Reset form
+            addProductForm.reset();
+            imagePreview.innerHTML = `
+                <div class="image-preview-placeholder">
+                    <i class="fas fa-laptop"></i>
+                    <p>No image selected</p>
+                </div>
+            `;
+            
+            // Update products if we're on the relevant category
+            if (state.currentCategory === 'all' || state.currentCategory === category) {
+                renderProducts();
+            }
+        }
+
+        // Handle image upload
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Check if file is an image
+            if (!file.type.match('image.*')) {
+                showToast('Please select a valid image file.', true);
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.innerHTML = `<img src="${e.target.result}" alt="Uploaded laptop image">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Show toast notification
+        function showToast(message, isError = false) {
+            toastMessage.textContent = message;
+            toast.className = 'toast';
+            
+            if (isError) {
+                toast.classList.add('error');
+            }
+            
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
